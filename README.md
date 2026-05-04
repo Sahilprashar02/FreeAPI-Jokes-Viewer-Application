@@ -11,7 +11,7 @@
 
 **A cinematic, immersive wisdom generator built with the FreeAPI Quotes module.**
 
-[View Demo](http://localhost:5000) • [Report Bug](https://github.com/Sahilprashar02/FreeAPI-Quotes-Listing-Application/issues) • [Request Feature](https://github.com/Sahilprashar02/FreeAPI-Quotes-Listing-Application/issues)
+[View Demo](https://free-api-quotes-listing-application-alpha.vercel.app/) • [Report Bug](https://github.com/Sahilprashar02/FreeAPI-Quotes-Listing-Application/issues) • [Request Feature](https://github.com/Sahilprashar02/FreeAPI-Quotes-Listing-Application/issues)
 
 </div>
 
