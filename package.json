@@ -1,0 +1,22 @@
+{
+  "name": "lumina-quotes",
+  "version": "1.0.0",
+  "description": "A premium quotes listing application using FreeAPI",
+  "main": "main.js",
+  "scripts": {
+    "start": "node serve.js",
+    "dev": "node serve.js"
+  },
+  "keywords": [
+    "quotes",
+    "freeapi",
+    "vanilla-js",
+    "dark-mode",
+    "premium-ui"
+  ],
+  "author": "Sahil",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.3"
+  }
+}

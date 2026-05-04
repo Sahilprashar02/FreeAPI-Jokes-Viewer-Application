@@ -1,0 +1,239 @@
+:root {
+    --bg-base: #030303;
+    --text-pure: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.6);
+    --accent: #facc15; /* Gold */
+    --accent-soft: rgba(250, 204, 21, 0.2);
+    --transition: cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-pure);
+    font-family: 'Outfit', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Atmospheric Background */
+.visual-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.4;
+    transition: all 2s var(--transition);
+}
+
+.orb-1 {
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, #312e81, transparent);
+    top: -10%;
+    left: -10%;
+}
+
+.orb-2 {
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, #701a75, transparent);
+    bottom: -10%;
+    right: -10%;
+}
+
+.orb-3 {
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(circle, #4c1d95, transparent);
+    top: 30%;
+    left: 40%;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, transparent 20%, #000 150%);
+    z-index: -1;
+}
+
+/* Header */
+header {
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 1.25rem;
+    letter-spacing: 0.5em;
+    color: var(--text-pure);
+}
+
+.action-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-pure);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: rotate(15deg);
+}
+
+/* Main Display */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 10vw;
+    position: relative;
+}
+
+.quote-wrapper {
+    max-width: 1000px;
+    text-align: center;
+}
+
+.quote-container {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s var(--transition);
+}
+
+.quote-container.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+cite {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+    font-style: normal;
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+/* Interaction Zone */
+.interaction-zone {
+    margin-top: 5rem;
+    z-index: 10;
+}
+
+.main-cta {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 1.5rem 3.5rem;
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: all 0.5s var(--transition);
+    overflow: hidden;
+    position: relative;
+}
+
+.main-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: white;
+    transform: translateY(100%);
+    transition: transform 0.5s var(--transition);
+    z-index: -1;
+}
+
+.main-cta:hover {
+    color: black;
+}
+
+.main-cta:hover::before {
+    transform: translateY(0);
+}
+
+.main-cta:active {
+    transform: scale(0.95);
+}
+
+/* Loader */
+.loader-overlay {
+    position: fixed;
+    inset: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.8s var(--transition);
+}
+
+.pulse {
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+    header { padding: 1.5rem 2rem; }
+    blockquote { font-size: 2.2rem; }
+    .main-cta { padding: 1.2rem 2rem; width: 90vw; justify-content: center; }
+}

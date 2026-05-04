@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina | Infinite Wisdom</title>
+    <meta name="description" content="An immersive experience for the soul.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Immersive Background -->
+    <div class="visual-canvas">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <header>
+        <div class="logo">LUMINA</div>
+        <div class="controls-top">
+            <button id="copy-btn" class="action-btn" title="Copy to clipboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div id="quote-display" class="quote-wrapper">
+            <div class="quote-container">
+                <blockquote id="quote-text">
+                    Loading wisdom...
+                </blockquote>
+                <cite id="quote-author"></cite>
+                <div id="quote-tag" class="tag"></div>
+            </div>
+        </div>
+
+        <div class="interaction-zone">
+            <button id="next-btn" class="main-cta">
+                <span>NEXT WISDOM</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+        </div>
+    </main>
+
+    <div class="loader-overlay" id="loader">
+        <div class="pulse"></div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
