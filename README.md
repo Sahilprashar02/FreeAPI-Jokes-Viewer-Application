@@ -11,7 +11,7 @@
 
 **A modern, interactive jokes viewer built with the FreeAPI Random Jokes module.**
 
-[View Demo](https://free-api-jokes-viewer-application.vercel.app/) • [Report Bug](https://github.com/Sahilprashar02/FreeAPI-Jokes-Viewer-Application/issues) • [Request Feature](https://github.com/Sahilprashar02/FreeAPI-Jokes-Viewer-Application/issues)
+[View Demo](https://free-api-jokes-viewer-application-rho.vercel.app/) • [Report Bug](https://github.com/Sahilprashar02/FreeAPI-Jokes-Viewer-Application/issues) • [Request Feature](https://github.com/Sahilprashar02/FreeAPI-Jokes-Viewer-Application/issues)
 
 </div>
 
