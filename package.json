@@ -1,7 +1,7 @@
 {
-  "name": "lumina-quotes",
+  "name": "gigglehub-jokes",
   "version": "1.0.0",
-  "description": "A premium quotes listing application using FreeAPI",
+  "description": "A premium random jokes viewer application using FreeAPI",
   "main": "main.js",
   "scripts": {
     "start": "node serve.js",

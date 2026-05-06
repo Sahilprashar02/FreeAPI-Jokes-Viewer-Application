@@ -1,81 +1,91 @@
-const API_URL = 'https://api.freeapi.app/api/v1/public/quotes';
-let quotes = [];
-let currentIndex = -1;
+const API_URL = 'https://api.freeapi.app/api/v1/public/randomjokes/joke/random';
 
-const quoteContainer = document.querySelector('.quote-container');
-const quoteText = document.getElementById('quote-text');
-const quoteAuthor = document.getElementById('quote-author');
-const quoteTag = document.getElementById('quote-tag');
-const nextBtn = document.getElementById('next-btn');
-const copyBtn = document.getElementById('copy-btn');
+const jokeContent = document.getElementById('joke-content');
+const jokeId = document.getElementById('joke-id');
+const newJokeBtn = document.getElementById('new-joke-btn');
+const btnText = document.getElementById('btn-text');
 const loader = document.getElementById('loader');
+const copyBtn = document.getElementById('copy-btn');
+const toast = document.getElementById('toast');
+const jokeCard = document.getElementById('joke-card');
 
-async function init() {
-    await fetchInitialQuotes();
-    showNextQuote();
-    
-    // Hide loader
-    setTimeout(() => {
-        loader.style.opacity = '0';
-        setTimeout(() => loader.style.display = 'none', 800);
-    }, 1000);
-}
+async function fetchJoke() {
+    // UI State: Loading
+    setLoading(true);
+    jokeCard.style.opacity = '0.5';
+    jokeCard.style.transform = 'scale(0.98)';
 
-async function fetchInitialQuotes() {
     try {
-        const response = await fetch(`${API_URL}?page=1&limit=20`);
+        const response = await fetch(API_URL);
         const result = await response.json();
-        if (result.success) {
-            quotes = result.data.data;
+
+        if (result.success && result.data) {
+            displayJoke(result.data);
+        } else {
+            jokeContent.innerText = "Oops! Couldn't find a joke. Try again.";
         }
     } catch (error) {
-        console.error('Fetch error:', error);
+        console.error('Error fetching joke:', error);
+        jokeContent.innerText = "Connection lost. Check your internet.";
+    } finally {
+        setLoading(false);
+        jokeCard.style.opacity = '1';
+        jokeCard.style.transform = 'scale(1)';
     }
 }
 
-function showNextQuote() {
-    quoteContainer.classList.remove('active');
+function displayJoke(data) {
+    jokeContent.innerText = data.content;
+    jokeId.innerText = `JOKE #${data.id || 'N/A'}`;
     
-    setTimeout(() => {
-        currentIndex++;
-        
-        // If we run out of quotes in the current batch, fetch more or loop
-        if (currentIndex >= quotes.length) {
-            currentIndex = 0;
-            // Optionally fetch next page here
-        }
-
-        const quote = quotes[currentIndex];
-        quoteText.textContent = `“${quote.content}”`;
-        quoteAuthor.textContent = quote.author;
-        quoteTag.textContent = quote.tags[0] || 'WISDOM';
-        
-        quoteContainer.classList.add('active');
-        
-        // Shift background orbs slightly for dynamic feel
-        updateOrbs();
-    }, 600);
+    // Simple animation effect
+    jokeContent.classList.remove('fade-in');
+    void jokeContent.offsetWidth; // Trigger reflow
+    jokeContent.classList.add('fade-in');
 }
 
-function updateOrbs() {
-    const orbs = document.querySelectorAll('.orb');
-    orbs.forEach(orb => {
-        const x = Math.random() * 40 - 20;
-        const y = Math.random() * 40 - 20;
-        orb.style.transform = `translate(${x}%, ${y}%)`;
-    });
+function setLoading(isLoading) {
+    if (isLoading) {
+        btnText.style.display = 'none';
+        loader.style.display = 'block';
+        newJokeBtn.disabled = true;
+    } else {
+        btnText.style.display = 'block';
+        loader.style.display = 'none';
+        newJokeBtn.disabled = false;
+    }
 }
 
 function copyToClipboard() {
-    const text = `${quoteText.textContent} — ${quoteAuthor.textContent}`;
+    const text = jokeContent.innerText;
     navigator.clipboard.writeText(text).then(() => {
-        const originalSvg = copyBtn.innerHTML;
-        copyBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
-        setTimeout(() => copyBtn.innerHTML = originalSvg, 2000);
+        showToast();
     });
 }
 
-nextBtn.addEventListener('click', showNextQuote);
+function showToast() {
+    toast.classList.add('show');
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 2000);
+}
+
+// Event Listeners
+newJokeBtn.addEventListener('click', fetchJoke);
 copyBtn.addEventListener('click', copyToClipboard);
 
-document.addEventListener('DOMContentLoaded', init);
+// Initial Fetch
+window.addEventListener('DOMContentLoaded', fetchJoke);
+
+// Add some CSS class via JS for animation
+const style = document.createElement('style');
+style.textContent = `
+    .fade-in {
+        animation: fadeIn 0.5s ease-out forwards;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+`;
+document.head.appendChild(style);

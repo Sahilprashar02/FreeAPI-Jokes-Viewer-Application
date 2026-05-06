@@ -1,6 +1,6 @@
 <div align="center">
 
-# Lumina | Infinite Wisdom 🌟
+# GiggleHub | Premium Random Jokes 🎭
 
 <p align="center">
   <img src="https://img.shields.io/badge/Status-Live-success?style=for-the-badge&logo=vercel" alt="Status">
@@ -9,9 +9,9 @@
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
 </p>
 
-**A cinematic, immersive wisdom generator built with the FreeAPI Quotes module.**
+**A modern, interactive jokes viewer built with the FreeAPI Random Jokes module.**
 
-[View Demo](https://free-api-quotes-listing-application-alpha.vercel.app/) • [Report Bug](https://github.com/Sahilprashar02/FreeAPI-Quotes-Listing-Application/issues) • [Request Feature](https://github.com/Sahilprashar02/FreeAPI-Quotes-Listing-Application/issues)
+[View Demo](https://free-api-jokes-viewer-application.vercel.app/) • [Report Bug](https://github.com/Sahilprashar02/FreeAPI-Jokes-Viewer-Application/issues) • [Request Feature](https://github.com/Sahilprashar02/FreeAPI-Jokes-Viewer-Application/issues)
 
 </div>
 
@@ -19,34 +19,34 @@
 
 ## ✨ The Experience
 
-Lumina is not just a quotes app; it's a meditative journey. By shifting away from traditional grids, it provides a focused, full-screen environment where every word of wisdom takes center stage.
+GiggleHub is designed to be your instant mood lifter. It features a sleek, dark-themed interface with vibrant neon accents and glassmorphic elements that make browsing jokes simple and engaging.
 
-- **🌌 Atmospheric Orbs**: Shifting background visuals that react to new quotes.
-- **🖋️ Luxury Typography**: A bold mix of *Playfair Display* and *Outfit* for a magazine-quality feel.
-- **⚡ Fast & Native**: Zero frameworks. Pure Vanilla JS and CSS for maximum performance.
-- **📱 Responsive Design**: A seamless experience across all device sizes.
-- **📋 Smart Interaction**: One-click "Copy to Clipboard" with instant feedback.
+- **🌌 Neon Visuals**: Smooth, animated background orbs for a premium feel.
+- **⚡ Instant Fetch**: Get a fresh joke with a single click using the FreeAPI.
+- **🎭 Glassmorphism**: Modern UI design with blurred backgrounds and crisp borders.
+- **📱 Fully Responsive**: Optimized for desktop, tablet, and mobile screens.
+- **📋 Smart Interaction**: One-click "Copy to Clipboard" with toast notifications.
 
 ## 🚀 Tech Stack
 
-- **Frontend**: HTML5, CSS3 (Custom Variables, Keyframe Animations)
-- **Logic**: Vanilla JavaScript (Async/Await, DOM Injection)
-- **Data**: [FreeAPI](https://freeapi.app/) (Quotes Public Module)
-- **Server**: Custom Node.js Static Server
+- **Frontend**: HTML5, Vanilla CSS3 (CSS Variables, Flexbox, Keyframes)
+- **Logic**: Vanilla JavaScript (Fetch API, DOM Manipulation, Async/Await)
+- **Data**: [FreeAPI](https://freeapi.app/) (Random Jokes Module)
+- **Assets**: Custom SVG Favicon & Modern Google Fonts (Outfit)
 
-## 🛠️ Installation
+## 🛠️ Getting Started
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/Sahilprashar02/FreeAPI-Quotes-Listing-Application.git
+   git clone https://github.com/Sahilprashar02/FreeAPI-Jokes-Viewer-Application.git
    ```
 
 2. **Navigate to the project**
    ```bash
-   cd FreeAPI-Quotes-Listing-Application
+   cd FreeAPI-Jokes-Viewer-Application
    ```
 
-3. **Start the experience**
+3. **Run the application**
    ```bash
    npm run dev
    ```
@@ -54,7 +54,7 @@ Lumina is not just a quotes app; it's a meditative journey. By shifting away fro
 ## 📸 Preview
 
 <div align="center">
-  <p><i>The "Zen Cinematic" UI in action</i></p>
+  <p><i>The GiggleHub "Dark Neon" UI in action</i></p>
 </div>
 
 ---
